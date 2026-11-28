@@ -1,0 +1,33 @@
+---
+- name: Manage Files and Permissions
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/application
+        state: directory
+        owner: devops
+        group: devops
+        mode: '0755'
+
+    - name: Create application configuration file
+      ansible.builtin.copy:
+        dest: /opt/application/app.conf
+        content: |
+          APP_NAME=DevOpsAutomation
+          ENVIRONMENT=Development
+          PORT=8080
+        owner: devops
+        group: devops
+        mode: '0644'
+
+    - name: Create deployment log file
+      ansible.builtin.file:
+        path: /opt/application/deployment.log
+        state: touch
+        owner: devops
+        group: devops
+        mode: '0644'

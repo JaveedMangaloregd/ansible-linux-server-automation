@@ -1,0 +1,38 @@
+---
+- name: Configure Linux Servers
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Update APT package cache
+      ansible.builtin.apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install essential packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - git
+          - vim
+          - htop
+          - unzip
+          - wget
+          - tree
+        state: present
+
+    - name: Create DevOps user
+      ansible.builtin.user:
+        name: devops
+        shell: /bin/bash
+        create_home: yes
+        state: present
+
+    - name: Create project directory
+      ansible.builtin.file:
+        path: /opt/devops-project
+        state: directory
+        owner: devops
+        group: devops
+        mode: '0755'

@@ -1,0 +1,19 @@
+---
+- name: Install and Manage Nginx
+  hosts: webservers
+  become: yes
+
+  tasks:
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure Nginx is started
+      ansible.builtin.command:
+        cmd: nginx
+      register: nginx_start
+      changed_when: nginx_start.rc == 0
+      failed_when: nginx_start.rc != 0

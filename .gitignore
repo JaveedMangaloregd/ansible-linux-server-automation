@@ -1,0 +1,6 @@
+*.pem
+*.key
+.env
+.vault_pass
+__pycache__/
+*.retry

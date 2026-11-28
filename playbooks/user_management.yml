@@ -1,0 +1,42 @@
+---
+- name: Manage Linux Users and Groups
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Create developers group
+      ansible.builtin.group:
+        name: developers
+        state: present
+
+    - name: Create testers group
+      ansible.builtin.group:
+        name: testers
+        state: present
+
+    - name: Create developer user
+      ansible.builtin.user:
+        name: developer1
+        groups: developers
+        append: yes
+        shell: /bin/bash
+        create_home: yes
+        state: present
+
+    - name: Create tester user
+      ansible.builtin.user:
+        name: tester1
+        groups: testers
+        append: yes
+        shell: /bin/bash
+        create_home: yes
+        state: present
+
+    - name: Create shared development directory
+      ansible.builtin.file:
+        path: /opt/development
+        state: directory
+        owner: root
+        group: developers
+        mode: '2775'

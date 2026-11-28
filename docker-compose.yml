@@ -1,0 +1,12 @@
+services:
+  web-server:
+    build: ./managed-node
+    container_name: ansible-web
+    ports:
+      - "2221:22"
+
+  app-server:
+    build: ./managed-node
+    container_name: ansible-app
+    ports:
+      - "2222:22"

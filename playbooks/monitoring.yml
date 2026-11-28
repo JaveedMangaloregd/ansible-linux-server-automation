@@ -1,0 +1,33 @@
+---
+- name: Monitor Linux Servers
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Check CPU information
+      ansible.builtin.command: nproc
+      register: cpu_info
+      changed_when: false
+
+    - name: Check memory information
+      ansible.builtin.command: free -h
+      register: memory_info
+      changed_when: false
+
+    - name: Check disk information
+      ansible.builtin.command: df -h /
+      register: disk_info
+      changed_when: false
+
+    - name: Display CPU information
+      ansible.builtin.debug:
+        msg: "CPU cores: {{ cpu_info.stdout }}"
+
+    - name: Display memory information
+      ansible.builtin.debug:
+        var: memory_info.stdout_lines
+
+    - name: Display disk information
+      ansible.builtin.debug:
+        var: disk_info.stdout_lines
