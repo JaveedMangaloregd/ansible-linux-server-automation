@@ -1,0 +1,33 @@
+---
+- name: Configure Nginx using handlers
+  hosts: webservers
+  become: yes
+
+  tasks:
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Deploy Nginx configuration
+      ansible.builtin.template:
+        src: ../templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/default
+        mode: '0644'
+      notify: Reload Nginx
+
+    - name: Check whether Nginx is running
+      ansible.builtin.command: pgrep nginx
+      register: nginx_status
+      changed_when: false
+      failed_when: false
+
+    - name: Start Nginx if it is not running
+      ansible.builtin.command: nginx
+      when: nginx_status.rc != 0
+
+  handlers:
+
+    - name: Reload Nginx
+      ansible.builtin.command: nginx -s reload

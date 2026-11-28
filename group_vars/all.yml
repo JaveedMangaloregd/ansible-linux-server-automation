@@ -1,0 +1,17 @@
+---
+admin_user: devops
+
+common_packages:
+  - curl
+  - git
+  - vim
+  - htop
+  - unzip
+  - wget
+  - tree
+
+app_directory: /opt/devops-project
+
+app_name: DevOpsAutomation
+app_environment: Development
+app_port: 8080

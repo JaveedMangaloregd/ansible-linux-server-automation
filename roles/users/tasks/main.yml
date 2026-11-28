@@ -1,0 +1,8 @@
+---
+- name: Create managed Linux users
+  ansible.builtin.user:
+    name: "{{ item }}"
+    shell: /bin/bash
+    create_home: yes
+    state: present
+  loop: "{{ managed_users }}"

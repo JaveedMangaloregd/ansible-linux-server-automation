@@ -1,0 +1,8 @@
+---
+common_packages:
+  - curl
+  - git
+  - vim
+  - htop
+  - unzip
+  - wget

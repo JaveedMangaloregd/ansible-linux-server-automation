@@ -1,0 +1,5 @@
+---
+managed_users:
+  - devops
+  - developer1
+  - tester1

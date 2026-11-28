@@ -1,6 +1,18 @@
+# Private keys and credentials
 *.pem
 *.key
-.env
+id_rsa
+id_ed25519
 .vault_pass
-__pycache__/
+.env
+
+# Ansible temporary files
 *.retry
+.vault
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log

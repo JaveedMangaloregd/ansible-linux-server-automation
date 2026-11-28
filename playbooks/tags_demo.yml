@@ -1,0 +1,41 @@
+---
+- name: Demonstrate Ansible Tags
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Install curl
+      ansible.builtin.apt:
+        name: curl
+        state: present
+      tags:
+        - packages
+
+    - name: Install git
+      ansible.builtin.apt:
+        name: git
+        state: present
+      tags:
+        - packages
+
+    - name: Create backup directory
+      ansible.builtin.file:
+        path: /opt/backup
+        state: directory
+        mode: '0755'
+      tags:
+        - directories
+
+    - name: Display server hostname
+      ansible.builtin.command: hostname
+      register: hostname_output
+      changed_when: false
+      tags:
+        - monitoring
+
+    - name: Display hostname
+      ansible.builtin.debug:
+        var: hostname_output.stdout
+      tags:
+        - monitoring

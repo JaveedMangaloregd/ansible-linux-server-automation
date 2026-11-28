@@ -11,9 +11,12 @@
         state: present
         update_cache: yes
 
-    - name: Ensure Nginx is started
-      ansible.builtin.command:
-        cmd: nginx
-      register: nginx_start
-      changed_when: nginx_start.rc == 0
-      failed_when: nginx_start.rc != 0
+    - name: Check if Nginx is running
+      ansible.builtin.command: pgrep nginx
+      register: nginx_status
+      changed_when: false
+      failed_when: false
+
+    - name: Start Nginx if not running
+      ansible.builtin.command: nginx
+      when: nginx_status.rc != 0

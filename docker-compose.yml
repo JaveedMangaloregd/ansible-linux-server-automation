@@ -4,6 +4,7 @@ services:
     container_name: ansible-web
     ports:
       - "2221:22"
+      - "8081:8080"
 
   app-server:
     build: ./managed-node

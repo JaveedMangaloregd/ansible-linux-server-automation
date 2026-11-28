@@ -1,0 +1,22 @@
+---
+- name: Generate application configuration
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: "{{ admin_user }}"
+        group: "{{ admin_user }}"
+        mode: '0755'
+
+    - name: Generate configuration from template
+      ansible.builtin.template:
+        src: ../templates/app.conf.j2
+        dest: "{{ app_directory }}/app.conf"
+        owner: "{{ admin_user }}"
+        group: "{{ admin_user }}"
+        mode: '0644'
